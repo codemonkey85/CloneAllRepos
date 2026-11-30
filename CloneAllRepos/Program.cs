@@ -71,7 +71,7 @@ try
         ownersToInclude = [githubUserName];
     }
 
-    ownersToInclude = ownersToInclude.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+    ownersToInclude = [.. ownersToInclude.Distinct(StringComparer.OrdinalIgnoreCase)];
 
     var repoLimit = appConfig.RepoLimit;
     if (repoLimit <= 0)
